@@ -1,0 +1,232 @@
+# my-ar-game555
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>AR Market Master</title>
+
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js/aframe/build/aframe-ar.js"></script>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+font-family:Arial;
+}
+
+#score{
+position:absolute;
+top:20px;
+left:20px;
+background:#2196F3;
+color:white;
+padding:15px;
+font-size:26px;
+border-radius:15px;
+z-index:999;
+box-shadow:0 0 20px #2196F3;
+}
+
+#message{
+position:absolute;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+background:#4CAF50;
+color:white;
+padding:15px 40px;
+font-size:24px;
+border-radius:20px;
+z-index:999;
+}
+
+button{
+padding:12px 25px;
+font-size:20px;
+margin:5px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+}
+
+.goods{
+background:#42A5F5;
+color:white;
+}
+
+.services{
+background:#EC407A;
+color:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="score">
+
+⭐ คะแนน :
+<span id="point">0</span>
+
+</div>
+
+<div id="message">
+
+สินค้า หรือ บริการ ?
+
+<br><br>
+
+<button class="goods" onclick="answer('goods')">
+
+🛒 สินค้า
+
+</button>
+
+<button class="services" onclick="answer('services')">
+
+❤️ บริการ
+
+</button>
+
+</div>
+
+<a-scene
+embedded
+arjs="trackingMethod: best;">
+
+<a-marker preset="hiro">
+
+<a-box
+id="object"
+
+position="0 0.5 0"
+
+depth="0.5"
+
+height="0.5"
+
+width="0.5"
+
+color="#FFD54F"
+
+animation="property: rotation; to:0 360 0; loop:true; dur:4000">
+
+</a-box>
+
+<a-text
+
+id="label"
+
+value="โทรศัพท์"
+
+position="-1 1.3 0"
+
+color="#ffffff"
+
+width="4"
+
+align="center">
+
+</a-text>
+
+</a-marker>
+
+<a-entity camera></a-entity>
+
+</a-scene>
+
+<script>
+
+let score=0;
+
+const items=[
+
+{name:"โทรศัพท์",type:"goods",color:"#42A5F5"},
+
+{name:"ขนมปัง",type:"goods",color:"#66BB6A"},
+
+{name:"ดินสอ",type:"goods",color:"#FF7043"},
+
+{name:"จักรยาน",type:"goods",color:"#29B6F6"},
+
+{name:"รถโดยสาร",type:"services",color:"#EC407A"},
+
+{name:"คุณหมอ",type:"services",color:"#AB47BC"},
+
+{name:"ตัดผม",type:"services",color:"#EF5350"},
+
+{name:"ส่งอาหาร",type:"services",color:"#7E57C2"}
+
+];
+
+let current;
+
+function randomQuestion(){
+
+current=items[Math.floor(Math.random()*items.length)];
+
+document.querySelector("#label").setAttribute("value",current.name);
+
+document.querySelector("#object").setAttribute("color",current.color);
+
+}
+
+function answer(type){
+
+if(type==current.type){
+
+score+=10;
+
+document.getElementById("message").style.background="#43A047";
+
+document.getElementById("message").innerHTML="✅ ถูกต้อง +10";
+
+}
+
+else{
+
+document.getElementById("message").style.background="#E53935";
+
+document.getElementById("message").innerHTML="❌ ผิด";
+
+}
+
+document.getElementById("point").innerHTML=score;
+
+setTimeout(()=>{
+
+document.getElementById("message").style.background="#4CAF50";
+
+document.getElementById("message").innerHTML=`
+สินค้า หรือ บริการ ?<br><br>
+
+<button class="goods" onclick="answer('goods')">
+
+🛒 สินค้า
+
+</button>
+
+<button class="services" onclick="answer('services')">
+
+❤️ บริการ
+
+</button>
+`;
+
+randomQuestion();
+
+},1000);
+
+}
+
+randomQuestion();
+
+</script>
+
+</body>
+</html>
